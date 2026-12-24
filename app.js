@@ -16,7 +16,7 @@ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const kgTxt=k=>String(k).replace('.',',')+' kg';
 
 /* ---------- versión ---------- */
-const APP_VERSION='v8';
+const APP_VERSION='v9';
 function showUpdateBanner(){if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';
   b.innerHTML='<span>Hay una versión nueva de la app.</span><button>Actualizar</button>';b.querySelector('button').onclick=()=>location.replace(location.pathname+'?r='+Date.now());document.body.appendChild(b)}
 async function checkForUpdate(){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/app\.js\?v=(\d+)/);if(m&&('v'+m[1])!==APP_VERSION)showUpdateBanner()}catch(e){}}
@@ -115,12 +115,12 @@ function tasks(d){
     gym?{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:'Hoy en el calentamiento del gimnasio · 2 × 30 s',act:'isogym',auto:true}
        :{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:`Flexión ${S.hold>=40?'5 × '+S.hold:'5 × 30'} s · pronación 3 × 30 s · ~${minOf(isoSegs(false))} min`,act:'iso'},
     {k:'hombro',ic:'accessibility_new',t:'Hombro con toalla',s:`4 ejercicios × 30 s, descanso 30 s · ~${minOf(shoulderSegs())} min`,act:'hombro'}];
-  const a=gym?[{k:'gym',t:SESS[t].t}]:[{k:'paseo',ic:'directions_walk',t:'Paseo rápido',s:'40 min a buen ritmo',act:'paseo'}].concat(t==='casa+f'?[{k:'fuerza',ic:'fitness_center',t:'Bloque de fuerza del codo',s:`Curl de muñeca, pronación, supinación y pelota · ~${minOf(forceSegs())} min`,act:'fuerza'}]:[]);
+  const a=gym?[{k:'gym',t:SESS[t].t}]:[{k:'paseo',ic:'directions_walk',t:'Paseo rápido',s:'40 min a buen ritmo · se apunta en Lyfta',act:'paseo',auto:true}].concat(t==='casa+f'?[{k:'fuerza',ic:'fitness_center',t:'Bloque de fuerza del codo',s:`Curl de muñeca, pronación, supinación y pelota · ~${minOf(forceSegs())} min`,act:'fuerza'}]:[]);
   const n=[{k:'drenaje',ic:'airline_seat_legroom_extra',t:'Drenaje de piernas',s:'Piernas en la pared, bombas de tobillo, respiración · ~10 min',act:'drenaje'}];
   return{t,gym,m,a,n};
 }
 const doneOf=d=>(D.dias[d]&&D.dias[d].items)||{};
-function required(d){const T=tasks(d);return[...T.m.filter(x=>!x.auto),...T.a.filter(x=>x.k!=='gym'),...T.n].map(x=>x.k)}
+function required(d){const T=tasks(d);return[...T.m.filter(x=>!x.auto),...T.a.filter(x=>x.k!=='gym'&&!x.auto),...T.n].map(x=>x.k)}
 function progressOf(d){const r=required(d),dn=doneOf(d);const c=r.filter(k=>dn[k]).length;return{c,n:r.length}}
 function setDone(d,k,v){D.dias[d]=D.dias[d]||{items:{}};const it={...D.dias[d].items};if(v)it[k]=true;else delete it[k];D.dias[d]={items:it};saveDia(d);render()}
 
@@ -239,15 +239,15 @@ const TASKS={
  isogym:{t:'Isométricos del codo (calentamiento)',s:'Hoy van en el calentamiento del gimnasio, versión corta.',key:'iso',segs:()=>isoSegs(true),ex:()=>[['iflex','2 × 30 s',S.bil?'los dos brazos':'por brazo'],['ipron','2 × 30 s',S.bil?'los dos brazos':'por brazo']]},
  hombro:{t:'Hombro con toalla',s:'Los ejercicios del fisio. Fuerza media, siempre en verde y respirando normal.',key:'hombro',segs:()=>shoulderSegs(),ex:()=>[['ttrac','30 s','descanso 30 s'],['tbaja','30 s','descanso 30 s'],['tdiag','30 s','15 s cada mano arriba'],['tfrente','30 s','']]},
  fuerza:{t:'Bloque de fuerza del codo',s:'Aquí sí hay movimiento: es lo que fortalece el tendón.',key:'fuerza',segs:()=>forceSegs(),ex:()=>[['curl','3 × 15',kgTxt(S.kg)+(S.bil?' · los dos brazos':' · por brazo')],['pron','3 × 12',S.bil?'los dos brazos':'por brazo'],['sup','3 × 12',S.bil?'los dos brazos':'por brazo'],['pelota','3 × 10','apretar 5 s']]},
- paseo:{t:'Paseo rápido',s:'40 minutos a buen ritmo: que puedas hablar, pero no cantar.',key:'paseo',segs:()=>[{key:null,name:'Paseo rápido',kind:'work',label:'A buen ritmo',dur:2400,set:1,sets:1,side:'40 min'}],ex:()=>[]},
+ paseo:{t:'Paseo rápido',noDone:true,s:'40 minutos a buen ritmo: que puedas hablar, pero no cantar. Se apunta en Lyfta.',key:'paseo',segs:()=>[{key:null,name:'Paseo rápido',kind:'work',label:'A buen ritmo',dur:2400,set:1,sets:1,side:'40 min'}],ex:()=>[]},
  lumbar:{t:'Movilidad lumbar',s:'Lo justo para la rigidez de la mañana. Suave, sin dolor y respirando normal.',key:'lumbar',segs:()=>lumbarSegs(),ex:()=>[['gatovaca','45 s','siguiendo la respiración'],['rodpecho','30 s',''],['rotlumb','6 por lado','despacio']]},
 };
 function exCard(k,dose,note){const x=EX[k];return `<div class="xcard"><div class="xh"><div><b>${x.es}</b><span>${x.en}</span></div><div class="xd">${dose}<small>${note||''}</small></div></div>${picOf(k)}<details><summary><span class="ms">expand_more</span>Cómo se hace</summary>${!IMG[k]&&x.art?`<div class="pic">${art(x.art)}</div>`:''}<ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}</details></div>`}
 function openTask(a){const T=TASKS[a];if(!T)return;const dn=!!doneOf(TODAY)[T.key];const segs=T.segs?T.segs():null;
   sheet(`<h2>${T.t}</h2><p class="mute" style="margin:6px 0 4px">${T.s}${segs?` · unos ${minOf(segs)} min`:''}</p>${T.ex().map(e=>exCard(e[0],e[1],e[2])).join('')}
-   <div class="btnrow">${segs?`<button class="filled" id="tkGo"><span class="ms">play_arrow</span>Empezar con temporizador</button>`:''}<button class="${dn?'tonal':'outl'}" id="tkDone"><span class="ms">${dn?'undo':'check'}</span>${dn?'Desmarcar':'Marcar hecho'}</button></div>`);
+   <div class="btnrow">${segs?`<button class="filled" id="tkGo"><span class="ms">play_arrow</span>Empezar con temporizador</button>`:''}${T.noDone?'':`<button class="${dn?'tonal':'outl'}" id="tkDone"><span class="ms">${dn?'undo':'check'}</span>${dn?'Desmarcar':'Marcar hecho'}</button>`}</div>`);
   if(segs)$('#tkGo').onclick=()=>{closeSheet();startPlayer(T.segs(),T.t,T.key)};
-  $('#tkDone').onclick=()=>{setDone(TODAY,T.key,!dn);closeSheet()}}
+  if(!T.noDone)$('#tkDone').onclick=()=>{setDone(TODAY,T.key,!dn);closeSheet()}}
 function openDrenaje(){const dn=doneOf(TODAY).drenaje;
   sheet(`<h2>Drenaje de piernas</h2><div class="en">Para el linfedema · ~10 min</div><ol><li><b>Piernas en la pared:</b> túmbate con las piernas apoyadas en la pared, 5-10 minutos.</li><li><b>Bombas de tobillo:</b> en esa postura, sube y baja las puntas de los pies 20 veces, despacio.</li><li><b>Respiración diafragmática:</b> 10 respiraciones lentas, llenando la tripa al coger aire.</li><li>Mira la pierna derecha: si está más hinchada de lo normal, mañana más descanso.</li></ol><div class="btnrow"><button class="tonal" id="drT"><span class="ms">timer</span>Temporizador 10 min</button><button class="${dn?'outl':'filled'}" id="drD"><span class="ms">${dn?'undo':'check'}</span>${dn?'Desmarcar':'Hecho'}</button></div>`);
   $('#drT').onclick=()=>{closeSheet();startPlayer([{key:null,name:'Drenaje de piernas',kind:'work',label:'Piernas en la pared',dur:600,set:1,sets:1,side:'10 min'}],'Drenaje de piernas','drenaje')};

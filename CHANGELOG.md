@@ -4,6 +4,10 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v9 — El paseo se apunta en Lyfta
+- El paseo sale como recordatorio, igual que el gimnasio: ya no se marca en la app ni cuenta en el progreso del día.
+- Sigue teniendo su temporizador de 40 min.
+
 ## v8 — Versión y changelog
 - La versión de la app sale arriba, junto al título. Tócala para ver este changelog.
 - También desde Ajustes → Changelog.
