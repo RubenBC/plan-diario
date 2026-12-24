@@ -80,6 +80,21 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .item .tr .ms{font-size:28px}
 .item.done .lead{background:var(--ok);color:#fff}
 .item.done .tx b{text-decoration:line-through;text-decoration-color:var(--ol)}
+.tline{margin-top:22px}
+.tlx{position:relative;padding:0 0 22px 52px}
+.tlx::before{content:'';position:absolute;left:19px;top:46px;bottom:4px;width:2px;border-radius:2px;background:var(--olv)}
+.tlx:last-child::before{display:none}
+.tlh{display:flex;align-items:center;gap:12px;margin:0 0 10px -52px;min-height:40px}
+.tlh .dot{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:var(--p)}
+.tlh .dot .ms{font-size:22px}
+.tlt{min-width:0}.tlt b{display:block;font-size:16px;font-weight:600}.tlt small{color:var(--mute);font-size:13px}
+.tlx .now{display:none;margin-left:auto;background:var(--p);color:var(--op);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.tlx.cur .now{display:inline-block}.tlx.cur .dot{background:var(--p);color:var(--op)}
+.tlx.cur::before{background:var(--p)}
+.tlx.past .dot{background:var(--ok);color:#fff}
+.tlx.past>.list,.tlx.past>#afternoon{opacity:.6}
+.item.done{opacity:.6}
+.lyfta{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;background:var(--tc);color:var(--otc)}
 .gym{background:var(--c1);border-radius:28px;padding:18px 16px}
 .gym .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gym h3{font-size:22px}
@@ -114,14 +129,11 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
     <p id="heroCount" style="font-size:14px"></p>
   </section>
 
-  <div class="sec"><span class="ms">wb_twilight</span>Al levantarte</div>
-  <div class="list" id="morning"></div>
-
-  <div class="sec" id="pmTitle"><span class="ms">sunny</span>Después del trabajo</div>
-  <div id="afternoon"></div>
-
-  <div class="sec"><span class="ms">bedtime</span>Antes de dormir</div>
-  <div class="list" id="night"></div>
+  <div class="tline">
+   <section class="tlx" id="tlM"><div class="tlh"><span class="dot"><span class="ms">wb_twilight</span></span><div class="tlt"><b>Al levantarte</b><small id="tmM">≈ 6:30</small></div><span class="now">Ahora</span></div><div class="list" id="morning"></div></section>
+   <section class="tlx" id="tlA"><div class="tlh"><span class="dot"><span class="ms" id="pmIc">sunny</span></span><div class="tlt"><b id="pmTitle">Después del trabajo</b><small id="tmA">≈ 17:00</small></div><span class="now">Ahora</span></div><div id="afternoon"></div></section>
+   <section class="tlx" id="tlN"><div class="tlh"><span class="dot"><span class="ms">bedtime</span></span><div class="tlt"><b>Antes de dormir</b><small>≈ 21:00</small></div><span class="now">Ahora</span></div><div class="list" id="night"></div></section>
+  </div>
 </main>
 
 <!-- SEMANA -->
