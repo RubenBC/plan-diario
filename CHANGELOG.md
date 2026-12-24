@@ -4,6 +4,10 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v11 — Fuera el drenaje de la app
+- El drenaje de piernas ya no sale en la app: lo haces por tu cuenta.
+- La línea temporal termina en "Después del trabajo".
+
 ## v10 — Empiezas el lunes 28 de diciembre
 - El plan y el gimnasio arrancan el **lunes 28/12** (antes, el 2 de enero).
 - Primera semana: martes 29 Refuerzo suave; sábado 2 Pull, domingo 3 Push + core y martes 5 Pierna + core.

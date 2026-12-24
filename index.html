@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 </style>
 <div class="wrap">
 <header class="top">
-  <div><div class="tt"><h1 id="title">Hoy</h1><button class="ver" id="appVersion" aria-label="Ver changelog">v10</button></div><div class="d" id="date"></div></div>
+  <div><div class="tt"><h1 id="title">Hoy</h1><button class="ver" id="appVersion" aria-label="Ver changelog">v11</button></div><div class="d" id="date"></div></div>
   <button class="icbtn" id="setBtn" aria-label="Ajustes"><span class="ms">settings</span></button>
 </header>
 <p class="sync" id="sync"><span class="ms">sync</span><span id="syncTxt">Conectando…</span></p>
@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .tline{margin-top:22px}
 .tlx{position:relative;padding:0 0 22px 52px}
 .tlx::before{content:'';position:absolute;left:19px;top:46px;bottom:4px;width:2px;border-radius:2px;background:var(--olv)}
-.tlx:last-child::before{display:none}
+.tlx:last-child::before,.tlx:has(+.tlx.hide)::before{display:none}
 .tlh{display:flex;align-items:center;gap:12px;margin:0 0 10px -52px;min-height:40px}
 .tlh .dot{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:var(--p)}
 .tlh .dot .ms{font-size:22px}
@@ -310,8 +310,8 @@ nav.nb button[aria-pressed=true] .ms{font-variation-settings:'FILL' 1}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js?v=10"></script>
-<script src="art.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="data.js?v=11"></script>
+<script src="art.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

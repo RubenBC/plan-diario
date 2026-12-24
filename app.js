@@ -16,7 +16,7 @@ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const kgTxt=k=>String(k).replace('.',',')+' kg';
 
 /* ---------- versión ---------- */
-const APP_VERSION='v10';
+const APP_VERSION='v11';
 function showUpdateBanner(){if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';
   b.innerHTML='<span>Hay una versión nueva de la app.</span><button>Actualizar</button>';b.querySelector('button').onclick=()=>location.replace(location.pathname+'?r='+Date.now());document.body.appendChild(b)}
 async function checkForUpdate(){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/app\.js\?v=(\d+)/);if(m&&('v'+m[1])!==APP_VERSION)showUpdateBanner()}catch(e){}}
@@ -116,7 +116,7 @@ function tasks(d){
        :{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:`Flexión ${S.hold>=40?'5 × '+S.hold:'5 × 30'} s · pronación 3 × 30 s · ~${minOf(isoSegs(false))} min`,act:'iso'},
     {k:'hombro',ic:'accessibility_new',t:'Hombro con toalla',s:`4 ejercicios × 30 s, descanso 30 s · ~${minOf(shoulderSegs())} min`,act:'hombro'}];
   const a=gym?[{k:'gym',t:SESS[t].t}]:[{k:'paseo',ic:'directions_walk',t:'Paseo rápido',s:'40 min a buen ritmo · se apunta en Lyfta',act:'paseo',auto:true}].concat(t==='casa+f'?[{k:'fuerza',ic:'fitness_center',t:'Bloque de fuerza del codo',s:`Curl de muñeca, pronación, supinación y pelota · ~${minOf(forceSegs())} min`,act:'fuerza'}]:[]);
-  const n=[{k:'drenaje',ic:'airline_seat_legroom_extra',t:'Drenaje de piernas',s:'Piernas en la pared, bombas de tobillo, respiración · ~10 min',act:'drenaje'}];
+  const n=[];
   return{t,gym,m,a,n};
 }
 const doneOf=d=>(D.dias[d]&&D.dias[d].items)||{};
@@ -135,7 +135,7 @@ function renderHoy(){
   $('#heroBar').style.width=(pr.n?100*pr.c/pr.n:0)+'%';$('#heroCount').textContent=`${pr.c} de ${pr.n} hechas`;
   $('#pmTitle').textContent=lib?'En tu día libre':'Después del trabajo';$('#pmIc').textContent=lib?'beach_access':'sunny';$('#tmA').textContent=lib?(T.gym?'Gimnasio cuando quieras':'Cuando quieras'):'≈ 17:00';$('#tmM').textContent=lib?'Sin prisa':'≈ 6:30';
   $('#morning').innerHTML=T.m.map(x=>itemHTML(x,dn)).join('');
-  $('#night').innerHTML=T.n.map(x=>itemHTML(x,dn)).join('');
+  $('#night').innerHTML=T.n.map(x=>itemHTML(x,dn)).join('');$('#tlN').classList.toggle('hide',!T.n.length);
   if(T.gym){const s=SESS[T.t];
     $('#afternoon').innerHTML=`<div class="gym"><div class="hd"><div><h3>${s.t}</h3><div class="sub">${s.sub}</div></div><span class="lyfta"><span class="ms" style="font-size:18px">smartphone</span>En Lyfta</span></div>
       <div class="warm"><b>Calentamiento</b><ul>${s.warm.map(w=>'<li>'+w+'</li>').join('')}</ul></div>
