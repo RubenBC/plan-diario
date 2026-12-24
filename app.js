@@ -99,7 +99,7 @@ function tasks(d){
     gym?{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:'Hoy en el calentamiento del gimnasio · 2 × 30 s',act:'isogym',auto:true}
        :{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:`Flexión ${S.hold>=40?'5 × '+S.hold:'5 × 30'} s · pronación 3 × 30 s · ~${minOf(isoSegs(false))} min`,act:'iso'},
     {k:'hombro',ic:'accessibility_new',t:'Hombro con toalla',s:`4 ejercicios × 30 s, descanso 30 s · ~${minOf(shoulderSegs())} min`,act:'hombro'},
-    {k:'lumbar',ic:'self_improvement',t:'Movilidad lumbar',s:'Tu rutina de siempre · ~10 min',act:'check'}];
+    {k:'lumbar',ic:'self_improvement',t:'Movilidad lumbar',s:`7 ejercicios: gato-vaca, niño, rodillas, rotación, libro, flexor y bird dog · ~${minOf(lumbarSegs())} min`,act:'lumbar'}];
   const a=gym?[{k:'gym',t:SESS[t].t}]:[{k:'paseo',ic:'directions_walk',t:'Paseo rápido',s:'40 min a buen ritmo',act:'paseo'}].concat(t==='casa+f'?[{k:'fuerza',ic:'fitness_center',t:'Bloque de fuerza del codo',s:`Curl de muñeca, pronación, supinación y pelota · ~${minOf(forceSegs())} min`,act:'fuerza'}]:[]);
   const n=[{k:'drenaje',ic:'airline_seat_legroom_extra',t:'Drenaje de piernas',s:'Piernas en la pared, bombas de tobillo, respiración · ~10 min',act:'drenaje'}];
   return{t,gym,m,a,n};
@@ -165,6 +165,12 @@ const shoulderSegs=()=>{const L=[['ttrac'],['tbaja'],['tdiag',1],['tfrente']],o=
     else o.push({...b,kind:'work',label:'Aguanta',dur:30});
     if(n<L.length-1)o.push({...b,kind:'rest',label:'Descansa',dur:30})});
   return o};
+const lumbarSegs=()=>join([{key:'gatovaca',set:1,sets:1,side:'',kind:'prep',label:'Prepárate',dur:8},{key:'gatovaca',set:1,sets:1,side:'',kind:'work',label:'Despacio',dur:60}],
+  holdBlock('nino',2,30,15,['']),holdBlock('rodpecho',2,30,15,['']),
+  repBlock('rotlumb',2,8,[['Deja caer',3],['Vuelve',2]],15,['Hacia la izquierda','Hacia la derecha']),
+  repBlock('libro',2,6,[['Abre',3],['Cierra',2]],15,['Lado izquierdo','Lado derecho']),
+  holdBlock('flexor',2,30,15,['Pierna izquierda atrás','Pierna derecha atrás']),
+  repBlock('birddog',2,6,[['Estira',3],['Vuelve',2]],15,['Brazo derecho y pierna izquierda','Brazo izquierdo y pierna derecha']));
 const forceSegs=()=>join(repBlock('curl',3,15,S.bil?[['Sube',2],['Baja despacio',4]]:[['Sube con ayuda',2],['Baja despacio',4]],60,sidesFor(true)),repBlock('pron',3,12,[['Baja hacia fuera',3],['Vuelve arriba',2]],60,sidesFor(true)),repBlock('sup',3,12,[['Baja hacia dentro',3],['Vuelve arriba',2]],60,sidesFor(true)),repBlock('pelota',3,10,[['Aprieta',5],['Suelta',2]],45,sidesFor(true)));
 const minOf=segs=>Math.max(1,Math.round(segs.reduce((a,s)=>a+s.dur,0)/60));
 
@@ -183,11 +189,12 @@ function enter(){const s=segs[i];left=s.dur;lastSec=-1;const ex=s.key?EX[s.key]:
   $('#play').dataset.k=s.kind;$('#pName').textContent=ex?ex.es:(s.name||title);
   $('#pSub').textContent=s.key==='curl'?kgTxt(S.kg):(ex?ex.en:'');
   $('#pInfo').classList.toggle('hide',!ex);
-  $('#pSide').textContent=s.side||'';$('#pSet').textContent=s.sets>1?'Serie '+s.set+' de '+s.sets:'';$('#pSet').classList.toggle('hide',!(s.sets>1));
+  $('#pSide').textContent=s.side||'';$('#pSide').classList.toggle('hide',!s.side);$('#pSet').textContent=s.sets>1?'Serie '+s.set+' de '+s.sets:'';$('#pSet').classList.toggle('hide',!(s.sets>1));
   $('#pPh').textContent=s.label;$('#pRep').textContent=s.rep?('Repetición '+s.rep+' de '+s.reps):(s.kind==='work'&&s.dur<=60?'Respira normal':'');
   $('#pAll').style.width=(i/segs.length*100)+'%';
-  const nx=segs.slice(i+1).find(x=>x.kind!=='work'||x.key!==s.key||x.set!==s.set||x.side!==s.side);
-  $('#pNext').textContent=nx?('Después: '+(nx.key!==s.key&&nx.key?EX[nx.key].es:(nx.kind==='rest'?nx.label.toLowerCase():(nx.side||'').toLowerCase()))):'Último tramo';
+  const nxE=segs.slice(i+1).find(x=>x.key&&x.key!==s.key),nxS=segs[i+1];
+  const stepTxt=nxS?(nxS.kind==='rest'?(nxS.label==='Siguiente ejercicio'?'Descanso':nxS.label)+' '+nxS.dur+' s':nxS.key===s.key?(nxS.side&&nxS.side!==s.side?nxS.side:(nxS.set!==s.set?'Serie '+nxS.set:nxS.label)):'Siguiente ejercicio'):'Fin';
+  $('#pNext').innerHTML=`<div class="nx1">Ahora sigue: ${esc(stepTxt)}</div><div class="nx2">${nxE?`<span class="ms">skip_next</span>Siguiente ejercicio: <b>${esc(EX[nxE.key].es)}</b>`:'<span class="ms">flag</span>Es el último ejercicio'}</div>`;
   if(s.kind==='work'){if(!s.rep){beep(990,200);buzz(150);say(s.dur>600?'Adelante':'Aguanta')}else{beep(s.first?880:600,90);say(s.label.split(' ')[0])}}
   else if(s.kind==='rest'){beep(520,250);buzz([80,60,80]);say(s.label)}
   else say(s.set===1&&ex?ex.es+(s.side?'. '+s.side:''):(s.side||'Prepárate'));
@@ -217,7 +224,7 @@ const TASKS={
  hombro:{t:'Hombro con toalla',s:'Los ejercicios del fisio. Fuerza media, siempre en verde y respirando normal.',key:'hombro',segs:()=>shoulderSegs(),ex:()=>[['ttrac','30 s','descanso 30 s'],['tbaja','30 s','descanso 30 s'],['tdiag','30 s','15 s cada mano arriba'],['tfrente','30 s','']]},
  fuerza:{t:'Bloque de fuerza del codo',s:'Aquí sí hay movimiento: es lo que fortalece el tendón.',key:'fuerza',segs:()=>forceSegs(),ex:()=>[['curl','3 × 15',kgTxt(S.kg)+(S.bil?' · los dos brazos':' · por brazo')],['pron','3 × 12',S.bil?'los dos brazos':'por brazo'],['sup','3 × 12',S.bil?'los dos brazos':'por brazo'],['pelota','3 × 10','apretar 5 s']]},
  paseo:{t:'Paseo rápido',s:'40 minutos a buen ritmo: que puedas hablar, pero no cantar.',key:'paseo',segs:()=>[{key:null,name:'Paseo rápido',kind:'work',label:'A buen ritmo',dur:2400,set:1,sets:1,side:'40 min'}],ex:()=>[]},
- check:{t:'Movilidad lumbar',s:'Tu rutina de movilidad lumbar de siempre, unos 10 minutos, por la mañana.',key:'lumbar',segs:null,ex:()=>[]}
+ lumbar:{t:'Movilidad lumbar',s:'Para la rigidez de la mañana. Suave, sin dolor y respirando normal.',key:'lumbar',segs:()=>lumbarSegs(),ex:()=>[['gatovaca','1 min','siguiendo la respiración'],['nino','2 × 30 s',''],['rodpecho','2 × 30 s',''],['rotlumb','2 × 8','por lado'],['libro','2 × 6','por lado'],['flexor','2 × 30 s','por lado'],['birddog','2 × 6','por lado, lento']]}
 };
 function exCard(k,dose,note){const x=EX[k];return `<div class="xcard"><div class="xh"><div><b>${x.es}</b><span>${x.en}</span></div><div class="xd">${dose}<small>${note||''}</small></div></div><details><summary><span class="ms">expand_more</span>Cómo se hace</summary>${x.art?`<div class="pic">${art(x.art)}</div>`:''}<ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}</details></div>`}
 function openTask(a){const T=TASKS[a];if(!T)return;const dn=!!doneOf(TODAY)[T.key];const segs=T.segs?T.segs():null;
