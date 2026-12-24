@@ -10,6 +10,8 @@ const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s);
 const NOW=new Date(),TODAY=ymd(NOW);
 const EX=window.EX,SESS=window.SESSIONS;
 const art=k=>window.ART&&k?window.ART(k,S.bil):'';
+const IMG={curl:'img/curl.webp'};
+const picOf=k=>IMG[k]?`<img class="exImg" src="${IMG[k]}" alt="" loading="lazy">`:'';
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const kgTxt=k=>String(k).replace('.',',')+' kg';
 
@@ -188,7 +190,7 @@ function startPlayer(list,t,key){segs=list;i=0;paused=false;doneKey=key;title=t;
 function enter(){const s=segs[i];left=s.dur;lastSec=-1;const ex=s.key?EX[s.key]:null;
   $('#play').dataset.k=s.kind;$('#pName').textContent=ex?ex.es:(s.name||title);
   $('#pSub').textContent=s.key==='curl'?kgTxt(S.kg):(ex?ex.en:'');
-  $('#pInfo').classList.toggle('hide',!ex);
+  $('#pInfo').classList.toggle('hide',!ex);$('#pImg').innerHTML=s.key&&IMG[s.key]?picOf(s.key):'';$('#pImg').classList.toggle('hide',!(s.key&&IMG[s.key]));$('#play').classList.toggle('wimg',!!(s.key&&IMG[s.key]));
   $('#pSide').textContent=s.side||'';$('#pSide').classList.toggle('hide',!s.side);$('#pSet').textContent=s.sets>1?'Serie '+s.set+' de '+s.sets:'';$('#pSet').classList.toggle('hide',!(s.sets>1));
   $('#pPh').textContent=s.label;$('#pRep').textContent=s.rep?('Repetición '+s.rep+' de '+s.reps):(s.kind==='work'&&s.dur<=60?'Respira normal':'');
   $('#pAll').style.width=(i/segs.length*100)+'%';
@@ -217,7 +219,7 @@ function sheet(html){$('#sheet').innerHTML='<div class="handle"></div>'+html;$('
 function closeSheet(){$('#scrim').classList.add('hide')}
 $('#scrim').onclick=e=>{if(e.target.id==='scrim')closeSheet()};
 function openInfo(k){const x=EX[k];if(!x)return;
-  sheet(`<h2>${x.es}</h2><div class="en">${x.en}</div>${x.art?`<div class="pic">${art(x.art)}</div>`:''}<div class="lbl">Cómo se hace</div><ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}<div class="lbl">Siempre</div><ul><li>Respiración fluida, nunca aguantar el aire.</li><li>Codo u hombro en rojo: ese ejercicio fuera hoy.</li></ul><button class="tonal" style="width:100%;margin-top:8px" id="cB">Cerrar</button>`);$('#cB').onclick=closeSheet}
+  sheet(`<h2>${x.es}</h2><div class="en">${x.en}</div>${IMG[k]?picOf(k):x.art?`<div class="pic">${art(x.art)}</div>`:''}<div class="lbl">Cómo se hace</div><ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}<div class="lbl">Siempre</div><ul><li>Respiración fluida, nunca aguantar el aire.</li><li>Codo u hombro en rojo: ese ejercicio fuera hoy.</li></ul><button class="tonal" style="width:100%;margin-top:8px" id="cB">Cerrar</button>`);$('#cB').onclick=closeSheet}
 const TASKS={
  iso:{t:'Isométricos del codo',s:'Haces fuerza sin moverte. Calman y preparan el tendón.',key:'iso',segs:()=>isoSegs(false),ex:()=>[['iflex',`5 × ${S.hold} s`,(S.bil?'los dos brazos':'por brazo')+' · descanso 1 min'],['ipron','3 × 30 s',(S.bil?'los dos brazos':'por brazo')+' · descanso 45 s']]},
  isogym:{t:'Isométricos del codo (calentamiento)',s:'Hoy van en el calentamiento del gimnasio, versión corta.',key:'iso',segs:()=>isoSegs(true),ex:()=>[['iflex','2 × 30 s',S.bil?'los dos brazos':'por brazo'],['ipron','2 × 30 s',S.bil?'los dos brazos':'por brazo']]},
@@ -226,7 +228,7 @@ const TASKS={
  paseo:{t:'Paseo rápido',s:'40 minutos a buen ritmo: que puedas hablar, pero no cantar.',key:'paseo',segs:()=>[{key:null,name:'Paseo rápido',kind:'work',label:'A buen ritmo',dur:2400,set:1,sets:1,side:'40 min'}],ex:()=>[]},
  lumbar:{t:'Movilidad lumbar',s:'Para la rigidez de la mañana. Suave, sin dolor y respirando normal.',key:'lumbar',segs:()=>lumbarSegs(),ex:()=>[['gatovaca','1 min','siguiendo la respiración'],['nino','2 × 30 s',''],['rodpecho','2 × 30 s',''],['rotlumb','2 × 8','por lado'],['libro','2 × 6','por lado'],['flexor','2 × 30 s','por lado'],['birddog','2 × 6','por lado, lento']]}
 };
-function exCard(k,dose,note){const x=EX[k];return `<div class="xcard"><div class="xh"><div><b>${x.es}</b><span>${x.en}</span></div><div class="xd">${dose}<small>${note||''}</small></div></div><details><summary><span class="ms">expand_more</span>Cómo se hace</summary>${x.art?`<div class="pic">${art(x.art)}</div>`:''}<ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}</details></div>`}
+function exCard(k,dose,note){const x=EX[k];return `<div class="xcard"><div class="xh"><div><b>${x.es}</b><span>${x.en}</span></div><div class="xd">${dose}<small>${note||''}</small></div></div>${picOf(k)}<details><summary><span class="ms">expand_more</span>Cómo se hace</summary>${!IMG[k]&&x.art?`<div class="pic">${art(x.art)}</div>`:''}<ol>${x.how.map(h=>'<li>'+h+'</li>').join('')}</ol>${x.feel?`<div class="feel"><b>Qué deberías notar.</b> ${x.feel}</div>`:''}${x.errs.length?`<div class="lbl">Errores típicos</div><ul>${x.errs.map(h=>'<li>'+h+'</li>').join('')}</ul>`:''}</details></div>`}
 function openTask(a){const T=TASKS[a];if(!T)return;const dn=!!doneOf(TODAY)[T.key];const segs=T.segs?T.segs():null;
   sheet(`<h2>${T.t}</h2><p class="mute" style="margin:6px 0 4px">${T.s}${segs?` · unos ${minOf(segs)} min`:''}</p>${T.ex().map(e=>exCard(e[0],e[1],e[2])).join('')}
    <div class="btnrow">${segs?`<button class="filled" id="tkGo"><span class="ms">play_arrow</span>Empezar con temporizador</button>`:''}<button class="${dn?'tonal':'outl'}" id="tkDone"><span class="ms">${dn?'undo':'check'}</span>${dn?'Desmarcar':'Marcar hecho'}</button></div>`);
