@@ -4,6 +4,10 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v10 — Empiezas el lunes 28 de diciembre
+- El plan y el gimnasio arrancan el **lunes 28/12** (antes, el 2 de enero).
+- Primera semana: martes 29 Refuerzo suave; sábado 2 Pull, domingo 3 Push + core y martes 5 Pierna + core.
+
 ## v9 — El paseo se apunta en Lyfta
 - El paseo sale como recordatorio, igual que el gimnasio: ya no se marca en la app ni cuenta en el progreso del día.
 - Sigue teniendo su temporizador de 40 min.

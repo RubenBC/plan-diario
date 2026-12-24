@@ -16,7 +16,7 @@ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const kgTxt=k=>String(k).replace('.',',')+' kg';
 
 /* ---------- versión ---------- */
-const APP_VERSION='v9';
+const APP_VERSION='v10';
 function showUpdateBanner(){if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';
   b.innerHTML='<span>Hay una versión nueva de la app.</span><button>Actualizar</button>';b.querySelector('button').onclick=()=>location.replace(location.pathname+'?r='+Date.now());document.body.appendChild(b)}
 async function checkForUpdate(){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/app\.js\?v=(\d+)/);if(m&&('v'+m[1])!==APP_VERSION)showUpdateBanner()}catch(e){}}
@@ -30,7 +30,7 @@ async function openChangelog(){sheet(`<h2>Changelog</h2><p class="mute">Versión
   try{const r=await fetch('CHANGELOG.md?v='+APP_VERSION,{cache:'no-cache'});if(!r.ok)throw 0;$('#clBody').innerHTML=changelogToHtml(await r.text())}catch(e){$('#clBody').textContent='No se ha podido cargar (¿sin conexión?).'}}
 
 /* ---------- estado ---------- */
-const START='2027-01-02';
+const START='2026-12-28';
 const S={kg:store.get('kg',1.5),hold:store.get('hold',30),bil:store.get('bil',false),voice:store.get('voice',true),sound:store.get('sound',true)};
 const D={tests:store.get('tests',{}),dias:store.get('dias',{}),over:store.get('over',{}),cal:store.get('cal',null)};
 $('#date').textContent=cap(NOW.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}));
@@ -131,7 +131,7 @@ function renderHoy(){
   $('#hero').className='hero'+(lib?'':' trabajo');
   $('#heroChips').innerHTML=`<span class="chip"><span class="ms">${lib?'beach_access':'restaurant'}</span>${lib?'Día libre':'Día de trabajo'}</span>`+(T.gym?`<span class="chip"><span class="ms">fitness_center</span>Gimnasio</span>`:`<span class="chip"><span class="ms">directions_walk</span>Sin gimnasio</span>`);
   $('#heroTitle').textContent=T.gym?'Hoy toca '+SESS[T.t].t:(T.t==='casa+f'?'Hoy: paseo y fuerza del codo':'Hoy: paseo y movilidad');
-  $('#heroSub').textContent=TODAY<START?'Recuperación: el gimnasio empieza el 2 de enero.':T.gym?(lib?'Por la mañana lo corto; el gimnasio cuando quieras.':'Por la mañana lo corto; el gimnasio después del turno.'):'Por la mañana lo corto; lo demás después del turno.';
+  $('#heroSub').textContent=TODAY<START?'Empiezas en serio el lunes 28 de diciembre.':T.gym?(lib?'Por la mañana lo corto; el gimnasio cuando quieras.':'Por la mañana lo corto; el gimnasio después del turno.'):'Por la mañana lo corto; lo demás después del turno.';
   $('#heroBar').style.width=(pr.n?100*pr.c/pr.n:0)+'%';$('#heroCount').textContent=`${pr.c} de ${pr.n} hechas`;
   $('#pmTitle').textContent=lib?'En tu día libre':'Después del trabajo';$('#pmIc').textContent=lib?'beach_access':'sunny';$('#tmA').textContent=lib?(T.gym?'Gimnasio cuando quieras':'Cuando quieras'):'≈ 17:00';$('#tmM').textContent=lib?'Sin prisa':'≈ 6:30';
   $('#morning').innerHTML=T.m.map(x=>itemHTML(x,dn)).join('');
