@@ -181,11 +181,11 @@ elip:{es:'Elíptica',en:'Elliptical',how:['3 minutos suaves para calentar.'],fee
 window.SESSIONS={
 pull:{t:'Pull',sub:'Tirón principal · ~50 min · correas en todos los tirones',where:'libre',
  warm:['Elíptica 3 min','Band pull apart 2 × 15','Scapular pull-up 2 × 8','Isométricos del codo 2 × 30 s cada uno'],
- ex:[['dominada','3 × 6-8','goma fina'],['jalon','3 × 10-14','40 kg'],['remo1','3 × 10-14','15 kg'],['brazosrectos','2 × 10-14','15 kg'],['curlmartillo','2 × 10-14','25 kg'],['revfly','2 × 10-12','32,5 kg']],
+ ex:[['dominada','3 × 6-8','goma fina'],['jalon','3 × 10-14','35 kg'],['remo1','3 × 10-14','12,5 kg'],['brazosrectos','2 × 10-14','12,5 kg'],['curlmartillo','2 × 10-14','20 kg'],['revfly','2 × 10-12','27,5 kg']],
  notes:['RIR 2-3. No subir peso en los tirones hasta la revisión.','Si te sobra tiempo, no añadas series.']},
 push:{t:'Push + core',sub:'Empuje y hombro · ~55 min',where:'libre',
  warm:['Elíptica 3 min','Rotación externa con goma 2 × 12','Flexiones escapulares 2 × 12','Isométricos del codo 2 × 30 s cada uno'],
- ex:[['presspecho','3 × 8-12','15 kg'],['pressincl','2 × 8-12','15 kg'],['pressmil','3 × 8-12','12,5 kg'],['laterales','2 × 10-15','6 kg'],['pushdown','2 × 10-14','37 kg'],['rotextpolea','2 × 12-15','ligero'],['facepull','2 × 12-15','40 kg'],['crunch','2 × 10-14','52,5 kg'],['plancha','2 × 30-45 s','']],
+ ex:[['presspecho','3 × 8-12','15 kg'],['pressincl','2 × 8-12','15 kg'],['pressmil','3 × 8-12','12,5 kg'],['laterales','2 × 10-15','6 kg'],['pushdown','2 × 10-14','37 kg'],['rotextpolea','2 × 12-15','ligero'],['facepull','2 × 12-15','35 kg'],['crunch','2 × 10-14','52,5 kg'],['plancha','2 × 30-45 s','']],
  notes:['RIR 2-3. Mancuernas firmes, sin estrujar.']},
 pierna:{t:'Pierna + core',sub:'~45 min · medias de compresión',where:'trabajo',
  warm:['Mira la pierna derecha: si está más hinchada de lo normal, cambia el gimnasio por paseo','Bici 8-10 min suave','Movilidad de tobillo y cadera 2 × 12','Isométricos del codo 2 × 30 s cada uno'],
@@ -193,6 +193,6 @@ pierna:{t:'Pierna + core',sub:'~45 min · medias de compresión',where:'trabajo'
  notes:['Pierna: siempre bilateral, 6-8 reps, RIR 3-4, sin pump, progresión solo por carga.','Después, drenaje.']},
 refuerzo:{t:'Refuerzo suave',sub:'~40 min · 2 series · RIR 3-4',where:'trabajo',
  warm:['Elíptica 3 min','Rotación externa con goma 2 × 12','Isométricos del codo 2 × 30 s cada uno'],
- ex:[['pressmaq','2 × 8-12','40 kg'],['remomaq','2 × 10-12','37,5 kg'],['militarmaq','2 × 8-12','20 kg'],['laterales','2 × 12-15','6 kg'],['facepull','2 × 12-15','40 kg'],['rotextpolea','2 × 15','ligero']],
+ ex:[['pressmaq','2 × 8-12','40 kg'],['remomaq','2 × 10-12','32,5 kg'],['militarmaq','2 × 8-12','20 kg'],['laterales','2 × 12-15','6 kg'],['facepull','2 × 12-15','35 kg'],['rotextpolea','2 × 15','ligero']],
  notes:['Si llegas reventado del turno, cámbialo por paseo.']}
 };

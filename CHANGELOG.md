@@ -4,6 +4,10 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v12 — Tirones más suaves al empezar
+- Las 2 primeras semanas, los tirones van con pesos de septiembre (unos 10-15 % menos): jalón neutro 35, remo a una mano 12,5, brazos rectos 12,5, curl martillo en polea 20, contractora inversa 27,5, remo estrecho en máquina 32,5 y face pull 35.
+- Los mismos pesos están en Lyfta.
+
 ## v11 — Fuera el drenaje de la app
 - El drenaje de piernas ya no sale en la app: lo haces por tu cuenta.
 - La línea temporal termina en "Después del trabajo".
