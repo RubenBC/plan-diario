@@ -100,8 +100,7 @@ function tasks(d){
   const m=[{k:'test',ic:'traffic',t:'Test del codo',s:'1 min · hueso, mesa y botella',act:'test'},
     gym?{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:'Hoy en el calentamiento del gimnasio · 2 × 30 s',act:'isogym',auto:true}
        :{k:'iso',ic:'front_hand',t:'Isométricos del codo',s:`Flexión ${S.hold>=40?'5 × '+S.hold:'5 × 30'} s · pronación 3 × 30 s · ~${minOf(isoSegs(false))} min`,act:'iso'},
-    {k:'hombro',ic:'accessibility_new',t:'Hombro con toalla',s:`4 ejercicios × 30 s, descanso 30 s · ~${minOf(shoulderSegs())} min`,act:'hombro'},
-    {k:'lumbar',ic:'self_improvement',t:'Movilidad lumbar',s:`Gato-vaca, rodillas al pecho y rotación lumbar · ~${minOf(lumbarSegs())} min`,act:'lumbar'}];
+    {k:'hombro',ic:'accessibility_new',t:'Hombro con toalla',s:`4 ejercicios × 30 s, descanso 30 s · ~${minOf(shoulderSegs())} min`,act:'hombro'}];
   const a=gym?[{k:'gym',t:SESS[t].t}]:[{k:'paseo',ic:'directions_walk',t:'Paseo rápido',s:'40 min a buen ritmo',act:'paseo'}].concat(t==='casa+f'?[{k:'fuerza',ic:'fitness_center',t:'Bloque de fuerza del codo',s:`Curl de muñeca, pronación, supinación y pelota · ~${minOf(forceSegs())} min`,act:'fuerza'}]:[]);
   const n=[{k:'drenaje',ic:'airline_seat_legroom_extra',t:'Drenaje de piernas',s:'Piernas en la pared, bombas de tobillo, respiración · ~10 min',act:'drenaje'}];
   return{t,gym,m,a,n};
