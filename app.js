@@ -15,6 +15,20 @@ const picOf=k=>IMG[k]?`<img class="exImg" src="${IMG[k]}" alt="" loading="lazy">
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const kgTxt=k=>String(k).replace('.',',')+' kg';
 
+/* ---------- versión ---------- */
+const APP_VERSION='v8';
+function showUpdateBanner(){if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.className='upd';
+  b.innerHTML='<span>Hay una versión nueva de la app.</span><button>Actualizar</button>';b.querySelector('button').onclick=()=>location.replace(location.pathname+'?r='+Date.now());document.body.appendChild(b)}
+async function checkForUpdate(){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/app\.js\?v=(\d+)/);if(m&&('v'+m[1])!==APP_VERSION)showUpdateBanner()}catch(e){}}
+setInterval(checkForUpdate,20*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
+const mdInline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function changelogToHtml(md){let o='',ul=false;md.split('\n').forEach(l=>{
+  if(l.startsWith('## ')){if(ul){o+='</ul>';ul=false}o+='<h3>'+mdInline(l.slice(3))+'</h3>'}
+  else if(l.startsWith('- ')){if(!ul){o+='<ul>';ul=true}o+='<li>'+mdInline(l.slice(2))+'</li>'}});
+  return o+(ul?'</ul>':'')}
+async function openChangelog(){sheet(`<h2>Changelog</h2><p class="mute">Versión instalada: <b>${APP_VERSION}</b></p><div class="cl" id="clBody">Cargando…</div><button class="tonal" style="width:100%;margin-top:14px" id="clX">Cerrar</button>`);$('#clX').onclick=closeSheet;
+  try{const r=await fetch('CHANGELOG.md?v='+APP_VERSION,{cache:'no-cache'});if(!r.ok)throw 0;$('#clBody').innerHTML=changelogToHtml(await r.text())}catch(e){$('#clBody').textContent='No se ha podido cargar (¿sin conexión?).'}}
+
 /* ---------- estado ---------- */
 const START='2027-01-02';
 const S={kg:store.get('kg',1.5),hold:store.get('hold',30),bil:store.get('bil',false),voice:store.get('voice',true),sound:store.get('sound',true)};
@@ -314,13 +328,14 @@ function openSet(){const seg=(id,a,b,v)=>`<span class="seg" id="${id}"><button d
    <div class="row"><span>Voz que dice cada fase</span>${seg('sV','Sí','No',S.voice)}</div>
    <div class="row"><span>Pitidos</span>${seg('sS','Sí','No',S.sound)}</div>
    <div class="row"><span>Datos</span><button class="tonal" id="rc"><span class="ms" style="vertical-align:middle">refresh</span> Recargar</button></div>
+   <div class="row"><span>Versión ${APP_VERSION}</span><button class="tonal" id="clB"><span class="ms" style="vertical-align:middle">history</span> Changelog</button></div>
    <button class="filled" style="width:100%;margin-top:12px" id="cS">Listo</button>`);
   const re=()=>{saveSettings();openSet();render()};
   $('#kM').onclick=()=>{S.kg=Math.max(.5,+(S.kg-.5).toFixed(1));re()};$('#kP').onclick=()=>{S.kg=Math.min(10,+(S.kg+.5).toFixed(1));re()};
   $('#hM').onclick=()=>{S.hold=Math.max(20,S.hold-5);re()};$('#hP').onclick=()=>{S.hold=Math.min(45,S.hold+5);re()};
   $$('#sB button').forEach(b=>b.onclick=()=>{S.bil=b.dataset.v==='1';re()});$$('#sV button').forEach(b=>b.onclick=()=>{S.voice=b.dataset.v==='1';re();say('Voz activada')});
   $$('#sS button').forEach(b=>b.onclick=()=>{S.sound=b.dataset.v==='1';re();beep()});
-  $('#rc').onclick=()=>{closeSheet();loadCal()};$('#cS').onclick=closeSheet}
+  $('#rc').onclick=()=>{closeSheet();loadCal()};$('#clB').onclick=openChangelog;$('#cS').onclick=closeSheet}
 $('#setBtn').onclick=openSet;
 
 /* ---------- navegación ---------- */
@@ -329,5 +344,6 @@ function go(v){view=v;$$('nav.nb button').forEach(b=>b.setAttribute('aria-presse
 $$('nav.nb button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 function render(){PLAN=buildPlan();if(view==='hoy')renderHoy();if(view==='sem')renderSem();if(view==='prog')renderProg()}
 
-render();initDB();
+$('#appVersion').textContent=APP_VERSION;$('#appVersion').onclick=openChangelog;
+render();initDB();checkForUpdate();
 }

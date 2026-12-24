@@ -1,0 +1,37 @@
+# Changelog — Mi plan diario
+
+Todas las versiones de la app, de más reciente a más antigua.
+
+---
+
+## v8 — Versión y changelog
+- La versión de la app sale arriba, junto al título. Tócala para ver este changelog.
+- También desde Ajustes → Changelog.
+- Aviso arriba cuando hay una versión nueva publicada, con botón **Actualizar**.
+
+## v7 — Fuera la movilidad lumbar
+- La movilidad lumbar ya no sale en la app: la haces tú al despertar, en la cama.
+
+## v6 — Movilidad lumbar corta
+- Solo los 3 ejercicios más importantes (gato-vaca, rodillas al pecho y rotación lumbar), unos 3 minutos.
+
+## v5 — Imágenes de los ejercicios
+- Las imágenes se ven antes de empezar (en la tarjeta del ejercicio) y durante (en el temporizador).
+- Primera imagen: curl de muñeca, bajada lenta.
+
+## v4 — Siguiente ejercicio en el temporizador
+- Mientras haces un ejercicio ves qué viene justo después y cuál es el siguiente ejercicio.
+- Movilidad lumbar detallada, con temporizador y explicación de cada ejercicio.
+
+## v3 — Hombro con toalla y línea temporal
+- **Hombro con toalla** (ejercicios del fisio) sustituye a la movilidad de hombro: 4 ejercicios de 30 s con 30 s de descanso.
+- La pantalla **Hoy** pasa a ser una línea temporal: al levantarte, después del trabajo y antes de dormir, con lo que toca **Ahora** resaltado.
+- El gimnasio sale con la etiqueta **En Lyfta** y ya no se marca en la app.
+
+## v2 — Icono
+- Icono para añadir la app a la pantalla de inicio.
+
+## v1 — GitHub Pages y Supabase
+- La app pasa a rubenbc.github.io/plan-diario, con los datos en Supabase y entrada con tu usuario.
+- Libres del cuadrante cargados en Supabase (ya no lee Google Calendar).
+- Tests, ajustes y días pasados desde la versión de Claude.

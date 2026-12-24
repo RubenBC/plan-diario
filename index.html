@@ -43,6 +43,11 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 0 8px}
 .top h1{font-size:30px;font-weight:600}
+.tt{display:flex;align-items:center;gap:10px}
+.tt .ver{height:24px;min-height:0;min-width:0;line-height:24px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:600;background:var(--sc);color:var(--osc)}
+.upd{position:fixed;left:12px;right:12px;top:10px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--p);color:var(--op);box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:14px}
+.upd span{flex:1}.upd button{height:36px;padding:0 14px;border-radius:18px;background:var(--op);color:var(--p);font-weight:600}
+.cl h3{font-size:16px;margin:16px 0 6px;color:var(--p)}.cl ul{margin:0;padding-left:20px}.cl li{margin:4px 0;font-size:14px}
 .top .d{font-size:15px;color:var(--onv)}
 .icbtn{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none}
 .icbtn:hover{background:var(--c2)}
@@ -51,7 +56,7 @@ button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 </style>
 <div class="wrap">
 <header class="top">
-  <div><h1 id="title">Hoy</h1><div class="d" id="date"></div></div>
+  <div><div class="tt"><h1 id="title">Hoy</h1><button class="ver" id="appVersion" aria-label="Ver changelog">v8</button></div><div class="d" id="date"></div></div>
   <button class="icbtn" id="setBtn" aria-label="Ajustes"><span class="ms">settings</span></button>
 </header>
 <p class="sync" id="sync"><span class="ms">sync</span><span id="syncTxt">Conectando…</span></p>
@@ -305,8 +310,8 @@ nav.nb button[aria-pressed=true] .ms{font-variation-settings:'FILL' 1}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js"></script>
-<script src="art.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=8"></script>
+<script src="art.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
