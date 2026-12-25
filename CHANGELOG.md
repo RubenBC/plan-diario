@@ -4,6 +4,18 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v13 — App rehecha de cero
+- **Hoy** es una lista con fotos y un botón grande para empezar. Cada ejercicio se marca solo al terminarlo.
+- Pantalla nueva **Ejercicios**: añadir, cambiar, ordenar y quitar. Lo quitado se puede recuperar.
+- **Fotos** en cada ejercicio: se reducen solas al subirlas y se ven en el móvil y en la tablet.
+- El peso, el tiempo y las series se cambian en cada ejercicio, no en Ajustes.
+- Arreglado: la fuerza del codo podía salir dos días seguidos.
+- Arreglado: lo que marcabas sin conexión se podía perder. Ahora se guarda y se sube después.
+- Arreglado: si dejabas la app abierta por la noche, seguía en el día anterior.
+- Arreglado: los iconos y dibujos con texto cortado o montado.
+- El botón Atrás de Android cierra la ventana abierta en vez de salir de la app.
+- Funciona sin conexión.
+
 ## v12 — Tirones más suaves al empezar
 - Las 2 primeras semanas, los tirones van con pesos de septiembre (unos 10-15 % menos): jalón neutro 35, remo a una mano 12,5, brazos rectos 12,5, curl martillo en polea 20, contractora inversa 27,5, remo estrecho en máquina 32,5 y face pull 35.
 - Los mismos pesos están en Lyfta.

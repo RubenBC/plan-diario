@@ -3,7 +3,8 @@ window.ART=(()=>{
 let n=0;
 const SK='#d9a27c',SKD='#b97f5a',PANT='#56636f',WOOD='#8b6b4a',MET='#8f979d',RED='var(--work)',GR='var(--mute)';
 const head=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
-const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="11.5" font-family="Barlow,system-ui,sans-serif" fill="var(--ink)" ${o}>${t}</text>`;
+// Sin rótulos dentro del dibujo: se cortaban y se montaban. La explicación va en texto normal.
+const T=()=>'';
 const svg=(body,defs)=>`<svg viewBox="0 0 240 160" role="img" style="width:100%;height:auto;display:block"><defs>${defs}</defs>${body}</svg>`;
 const thigh=()=>`<rect x="6" y="112" width="156" height="30" rx="15" fill="${PANT}"/>`+T(14,154,'muslo','fill="var(--mute)" font-size="10"');
 const forearm=()=>`<rect x="26" y="92" width="132" height="22" rx="11" fill="${SK}"/><circle cx="34" cy="103" r="12" fill="${SKD}"/>`+T(50,88,'antebrazo','fill="var(--mute)" font-size="10"');

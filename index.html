@@ -2,316 +2,54 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f3f6f1">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#11150f">
 <title>Mi plan diario</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
-<style>
-/* VOICE: compañero de bolsillo, claro y amable, estilo Android Material You.
-   IDEA: el día como una lista de tareas del móvil: mañana, tarde, noche; cada tarea se abre en grande.
-   PICTURE: la tarjeta tonal de "lo que toca hoy" y, en marcha, la pantalla entera del color de la fase.
-   COLOUR+TYPE: tonos Material 3 desde un azul verdoso; contenedores tonales; Roboto Flex.
-   LAYOUT: barra superior, lista de tarjetas, barra de navegación inferior; hojas desde abajo. */
-:root{color-scheme:light dark;
---p:light-dark(#006874,#4fd8eb);--op:light-dark(#fff,#00363d);--pc:light-dark(#97f0ff,#004f58);--opc:light-dark(#001f24,#97f0ff);
---s:light-dark(#4a6267,#b1cbd0);--sc:light-dark(#cde7ec,#334b4f);--osc:light-dark(#051f23,#cde7ec);
---t:light-dark(#525e7d,#bac6ea);--tc:light-dark(#dae2ff,#3b4664);--otc:light-dark(#0e1b37,#dae2ff);
---wc:light-dark(#ffddb3,#5c4200);--owc:light-dark(#2a1800,#ffddb3);
---bg:light-dark(#f5fafb,#0e1415);--c1:light-dark(#eff5f6,#171d1e);--c2:light-dark(#e9eff0,#1b2122);--c3:light-dark(#e3e9ea,#252b2c);
---on:light-dark(#171d1e,#dee3e5);--onv:light-dark(#3f484a,#bfc8ca);--ol:light-dark(#6f797a,#899294);--olv:light-dark(#bfc8ca,#3f484a);
---work:light-dark(#d93f2b,#ff8a75);--ink:var(--on);--mute:var(--onv);--ok:light-dark(#1e8e3e,#81c995);--warn:light-dark(#b06000,#fdd663);--bad:light-dark(#ba1a1a,#ffb4ab)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 "Roboto Flex",Roboto,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.2}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:48px;border-radius:999px;padding:0 20px;font-weight:500}
-button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
-.ms{width:1em;height:1em;overflow:hidden;flex:none;font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0}
-.fill{font-variation-settings:'FILL' 1}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-.hide{display:none!important}
-.mute{color:var(--onv)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="estilos.css?v=13">
 </head>
 <body>
-
-<!-- BARRA SUPERIOR -->
-<style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 0 8px}
-.top h1{font-size:30px;font-weight:600}
-.tt{display:flex;align-items:center;gap:10px}
-.tt .ver{height:24px;min-height:0;min-width:0;line-height:24px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:600;background:var(--sc);color:var(--osc)}
-.upd{position:fixed;left:12px;right:12px;top:10px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--p);color:var(--op);box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:14px}
-.upd span{flex:1}.upd button{height:36px;padding:0 14px;border-radius:18px;background:var(--op);color:var(--p);font-weight:600}
-.cl h3{font-size:16px;margin:16px 0 6px;color:var(--p)}.cl ul{margin:0;padding-left:20px}.cl li{margin:4px 0;font-size:14px}
-.top .d{font-size:15px;color:var(--onv)}
-.icbtn{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none}
-.icbtn:hover{background:var(--c2)}
-.sync{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--onv);margin:0 0 12px}
-.sync .ms{font-size:18px}
-</style>
 <div class="wrap">
-<header class="top">
-  <div><div class="tt"><h1 id="title">Hoy</h1><button class="ver" id="appVersion" aria-label="Ver changelog">v12</button></div><div class="d" id="date"></div></div>
-  <button class="icbtn" id="setBtn" aria-label="Ajustes"><span class="ms">settings</span></button>
-</header>
-<p class="sync" id="sync"><span class="ms">sync</span><span id="syncTxt">Conectando…</span></p>
-
-<!-- HOY -->
-<style>
-.hero{border-radius:28px;padding:20px;background:var(--pc);color:var(--opc);display:grid;gap:6px}
-.hero.trabajo{background:var(--sc);color:var(--osc)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;background:color-mix(in srgb,currentColor 12%,transparent)}
-.chip .ms{font-size:18px}
-.hero h2{font-size:28px;font-weight:600;margin-top:6px}
-.hero p{margin:0;opacity:.85}
-.bar{height:8px;border-radius:8px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:currentColor;border-radius:8px;width:0;transition:width .4s}
-.sec{display:flex;align-items:center;gap:10px;margin:26px 4px 10px;font-size:15px;font-weight:600;color:var(--p)}
-.sec .ms{font-size:22px}
-.list{display:grid;gap:4px;border-radius:24px;overflow:hidden}
-.item{display:flex;align-items:center;gap:14px;background:var(--c1);padding:14px 16px;min-height:72px;width:100%;text-align:left;border-radius:6px}
-.list .item:first-child{border-radius:24px 24px 6px 6px}.list .item:last-child{border-radius:6px 6px 24px 24px}.list .item:only-child{border-radius:24px}
-.item .lead{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sc);color:var(--osc);flex:none}
-.item .tx{flex:1}
-.item .tx b{display:block;font-weight:500;font-size:16px}
-.item .tx span{font-size:14px;color:var(--onv)}
-.item .tr{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--onv);font-size:28px}
-.item .tr .ms{font-size:28px}
-.item.done .lead{background:var(--ok);color:#fff}
-.item.done .tx b{text-decoration:line-through;text-decoration-color:var(--ol)}
-.tline{margin-top:22px}
-.tlx{position:relative;padding:0 0 22px 52px}
-.tlx::before{content:'';position:absolute;left:19px;top:46px;bottom:4px;width:2px;border-radius:2px;background:var(--olv)}
-.tlx:last-child::before,.tlx:has(+.tlx.hide)::before{display:none}
-.tlh{display:flex;align-items:center;gap:12px;margin:0 0 10px -52px;min-height:40px}
-.tlh .dot{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:var(--p)}
-.tlh .dot .ms{font-size:22px}
-.tlt{min-width:0}.tlt b{display:block;font-size:16px;font-weight:600}.tlt small{color:var(--mute);font-size:13px}
-.tlx .now{display:none;margin-left:auto;background:var(--p);color:var(--op);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
-.tlx.cur .now{display:inline-block}.tlx.cur .dot{background:var(--p);color:var(--op)}
-.tlx.cur::before{background:var(--p)}
-.tlx.past .dot{background:var(--ok);color:#fff}
-.tlx.past>.list,.tlx.past>#afternoon{opacity:.6}
-.item.done{opacity:.6}
-.lyfta{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;background:var(--tc);color:var(--otc)}
-.gym{background:var(--c1);border-radius:28px;padding:18px 16px}
-.gym .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.gym h3{font-size:22px}
-.gym .sub{font-size:14px;color:var(--onv)}
-.warm{margin:12px 0 4px;padding:12px 14px;background:var(--c2);border-radius:16px;font-size:14px}
-.warm b{display:block;margin-bottom:4px;font-weight:600}
-.warm ul{margin:0;padding-left:18px}
-.exl{list-style:none;padding:0;margin:10px 0 0}
-.exl li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--olv)}
-.exl li:last-child{border:0}
-.exl .n{width:28px;height:28px;border-radius:50%;background:var(--sc);color:var(--osc);display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
-.exl .tx{flex:1}
-.exl .tx b{display:block;font-weight:500}
-.exl .tx span{font-size:14px;color:var(--onv)}
-.exl .dose{font-weight:600;font-size:15px;white-space:nowrap;text-align:right}
-.exl .dose small{display:block;font-weight:400;color:var(--onv);font-size:13px}
-.ibtn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--p);flex:none}
-.ibtn:hover{background:var(--c2)}
-.filled{background:var(--p);color:var(--op);font-weight:600}
-.tonal{background:var(--sc);color:var(--osc)}
-.outl{border:1px solid var(--ol);color:var(--p)}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btnrow button{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.notes{font-size:14px;color:var(--onv);margin:10px 2px 0;padding-left:18px}
-</style>
-<main id="v-hoy">
-  <section class="hero" id="hero">
-    <div class="chips" id="heroChips"></div>
-    <h2 id="heroTitle">Cargando tu día…</h2>
-    <p id="heroSub"></p>
-    <div class="bar"><i id="heroBar"></i></div>
-    <p id="heroCount" style="font-size:14px"></p>
-  </section>
-
-  <div class="tline">
-   <section class="tlx" id="tlM"><div class="tlh"><span class="dot"><span class="ms">wb_twilight</span></span><div class="tlt"><b>Al levantarte</b><small id="tmM">≈ 6:30</small></div><span class="now">Ahora</span></div><div class="list" id="morning"></div></section>
-   <section class="tlx" id="tlA"><div class="tlh"><span class="dot"><span class="ms" id="pmIc">sunny</span></span><div class="tlt"><b id="pmTitle">Después del trabajo</b><small id="tmA">≈ 17:00</small></div><span class="now">Ahora</span></div><div id="afternoon"></div></section>
-   <section class="tlx" id="tlN"><div class="tlh"><span class="dot"><span class="ms">bedtime</span></span><div class="tlt"><b>Antes de dormir</b><small>≈ 21:00</small></div><span class="now">Ahora</span></div><div class="list" id="night"></div></section>
-  </div>
-</main>
-
-<!-- SEMANA -->
-<style>
-.days{display:grid;gap:4px}
-.day{display:flex;align-items:center;gap:14px;background:var(--c1);padding:12px 16px;border-radius:6px;min-height:64px}
-.days .day:first-child{border-radius:24px 24px 6px 6px}.days .day:last-child{border-radius:6px 6px 24px 24px}
-.day .dt{width:48px;text-align:center;flex:none}
-.day .dt b{display:block;font-size:22px;font-weight:600;line-height:1.1}
-.day .dt span{font-size:12px;color:var(--onv);text-transform:capitalize}
-.day.today{outline:2px solid var(--p);outline-offset:-2px}
-.day .tx{flex:1}
-.day .tx b{display:block;font-weight:500}
-.day .tx span{font-size:13px;color:var(--onv)}
-.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap}
-.tag.libre{background:var(--pc);color:var(--opc)}
-.tag.trab{background:var(--c3);color:var(--onv)}
-.day .ok{color:var(--ok)}
-.help{font-size:14px;color:var(--onv);margin:0 4px 12px}
-</style>
-<main id="v-sem" class="hide">
-  <p class="help" id="semHelp">Pull y Push van en tus libres; pierna y refuerzo, en días de trabajo. Si un día está mal, tócalo para marcarlo como libre o de trabajo.</p>
-  <div class="days" id="days"></div>
-</main>
-
-<!-- PROGRESO -->
-<style>
-.card{background:var(--c1);border-radius:28px;padding:18px 16px;margin-bottom:12px}
-.card h3{font-size:18px;margin-bottom:4px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.kpi{background:var(--tc);color:var(--otc);border-radius:24px;padding:16px}
-.kpi b{display:block;font-size:34px;font-weight:600;line-height:1.1}
-.kpi span{font-size:14px}
-.fig{position:relative;height:200px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.leg{display:flex;gap:14px;font-size:13px;color:var(--onv);flex-wrap:wrap;margin-top:6px}
-.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal .h{font-size:12px;color:var(--onv);font-weight:500}
-.cal .x{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:500}
-.cal .x.on{background:var(--p);color:var(--op)}
-.cal .x.half{background:var(--pc);color:var(--opc)}
-.cal .x.today{outline:2px solid var(--p)}
-.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{padding:10px 0;border-bottom:1px solid var(--olv);font-size:14px}
-.tl li:last-child{border:0}
-</style>
-<main id="v-prog" class="hide">
-  <div class="kpis">
-    <div class="kpi"><b id="kDays">0</b><span>días completos esta semana</span></div>
-    <div class="kpi"><b id="kGym">0</b><span>sesiones de gimnasio esta semana</span></div>
-  </div>
-  <div class="card">
-    <h3>Dolor al hacer fuerza</h3>
-    <p class="mute" style="margin:0 0 6px;font-size:14px">El más alto entre la mesa y la botella, cada mañana.</p>
-    <div class="fig"><svg id="chart"></svg></div>
-    <div class="leg"><span><i style="background:var(--p)"></i>Derecho</span><span><i style="background:var(--t)"></i>Izquierdo</span><span>Franja verde: 0-2</span></div>
-  </div>
-  <div class="card">
-    <div class="mh"><button class="icbtn" id="mPrev" aria-label="Mes anterior"><span class="ms">chevron_left</span></button><h3 id="mTitle" style="margin:0"></h3><button class="icbtn" id="mNext" aria-label="Mes siguiente"><span class="ms">chevron_right</span></button></div>
-    <div class="cal" id="cal"></div>
-    <p class="mute" style="font-size:13px;margin:8px 0 0">Relleno = día completo · claro = día a medias.</p>
-  </div>
-  <div class="card"><h3>Tests</h3><ul class="tl" id="tests"></ul></div>
-</main>
+  <header class="top">
+    <div><h1 id="title">Hoy</h1><p id="date"></p></div>
+    <button class="icbtn" id="setBtn" aria-label="Ajustes"></button>
+  </header>
+  <p class="aviso hide" id="sync" role="status"></p>
+  <main id="v-hoy"></main>
+  <main id="v-ej" class="hide"></main>
+  <main id="v-sem" class="hide"></main>
+  <main id="v-prog" class="hide"></main>
 </div>
 
-<!-- NAVEGACIÓN -->
-<style>
-nav.nb{position:fixed;left:0;right:0;bottom:0;background:var(--c2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 8px calc(16px + env(safe-area-inset-bottom));z-index:5}
-nav.nb button{display:grid;justify-items:center;gap:4px;padding:0;min-height:56px;border-radius:16px;font-size:12px;font-weight:500;color:var(--onv)}
-nav.nb .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
-nav.nb button[aria-pressed=true]{color:var(--on);font-weight:600}
-nav.nb button[aria-pressed=true] .pill{background:var(--sc);color:var(--osc)}
-nav.nb button[aria-pressed=true] .ms{font-variation-settings:'FILL' 1}
-</style>
-<nav class="nb">
-  <button data-v="hoy" aria-pressed="true"><span class="pill"><span class="ms">today</span></span>Hoy</button>
-  <button data-v="sem" aria-pressed="false"><span class="pill"><span class="ms">calendar_month</span></span>Semana</button>
-  <button data-v="prog" aria-pressed="false"><span class="pill"><span class="ms">monitoring</span></span>Progreso</button>
-</nav>
+<div class="go hide" id="goBar"><button class="filled" id="goBtn"></button></div>
+<nav class="nb" id="nav"></nav>
 
-<!-- HOJA (info, ajustes, test) -->
-<style>
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--c1);width:100%;max-width:640px;border-radius:28px 28px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
-.handle{width:32px;height:4px;border-radius:2px;background:var(--ol);margin:8px auto 14px;opacity:.6}
-.sheet h2{font-size:24px}
-.sheet .en{color:var(--onv);font-size:14px;margin-bottom:10px}
-.sheet .pic{background:var(--bg);border-radius:20px;padding:8px;margin:10px 0}
-.sheet ol,.sheet ul{padding-left:22px;margin:6px 0 12px}.sheet li{margin:6px 0}
-.sheet .lbl{font-weight:600;margin:14px 0 4px}
-.feel{background:var(--tc);color:var(--otc);border-radius:16px;padding:12px 14px;font-size:15px;margin:8px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--olv)}
-.row:last-child{border:0}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--sc);color:var(--osc)}
-.step b{min-width:72px;text-align:center;font-size:18px;font-weight:600}
-.seg{display:inline-grid;grid-auto-flow:column;border:1px solid var(--ol);border-radius:999px;overflow:hidden}
-.seg button{border-radius:0;min-height:40px;padding:0 14px;font-size:14px;border-left:1px solid var(--ol)}
-.seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:var(--sc);color:var(--osc);font-weight:600}
-.xcard{background:var(--bg);border-radius:20px;padding:12px 14px;margin:10px 0}
-.xcard .xh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.xcard .xh b{display:block;font-weight:600}
-.xcard .xh span{font-size:13px;color:var(--onv)}
-.xcard .xd{font-weight:600;text-align:right;font-size:15px;max-width:45%;flex:none}
-.xcard .xd small{display:block;font-weight:400;font-size:12px;color:var(--onv)}
-.xcard details{margin-top:6px}
-.xcard summary{min-height:44px;display:flex;align-items:center;gap:6px;color:var(--p);font-weight:600;cursor:pointer;list-style:none}
-.xcard summary::-webkit-details-marker{display:none}
-.xcard details[open] summary .ms{transform:rotate(180deg)}
-.xcard .pic{margin:6px 0}
-.exImg{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;margin:10px 0;background:#eceef0}
-.pimg{padding:0 16px 10px}.pimg .exImg{width:auto;max-width:100%;height:24vh;margin:4px auto 0}
-#play.wimg .ring{width:min(50vw,30vh)}#play.wimg .sec2{font-size:clamp(56px,16vw,88px)}#play.wimg .big{min-height:0}
-/* test */
-.tsteps{display:flex;gap:6px;margin:0 0 14px}.tsteps i{flex:1;height:6px;border-radius:6px;background:var(--olv)}.tsteps i.on{background:var(--p)}
-.arm{margin-top:14px}.arm h3{font-size:16px;margin-bottom:8px}
-.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lights button{border-radius:16px;min-height:68px;padding:6px;font-size:14px;line-height:1.2;background:var(--bg);border:2px solid var(--olv)}
-.lights button b{display:block;font-size:16px;font-weight:600}
-.lights button[aria-pressed=true]{color:#fff;border-color:transparent}
-.nums{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.nums button{min-width:48px;min-height:40px;padding:0 10px;border-radius:12px;background:var(--bg);border:1px solid var(--olv)}
-.nums button[aria-pressed=true]{background:var(--p);color:var(--op);border-color:var(--p)}
-.sumr{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--olv)}
-.pt{display:inline-block;padding:2px 10px;border-radius:8px;color:#fff;font-weight:600;font-size:14px}
-</style>
-<div class="scrim hide" id="scrim" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="scrim hide" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<!-- TEMPORIZADOR A PANTALLA COMPLETA -->
-<style>
-#play{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--wc);color:var(--owc);transition:background .35s,color .35s;overflow-y:auto}
-#play[data-k=work]{background:var(--pc);color:var(--opc)}
-#play[data-k=rest]{background:var(--tc);color:var(--otc)}
-.ptop{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;gap:8px}
-.ptop .chip{background:color-mix(in srgb,currentColor 14%,transparent)}
-.pall{height:6px;margin:12px 16px 0;border-radius:6px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
-.pall i{display:block;height:100%;background:currentColor;width:0;transition:width .3s}
-.pname{padding:16px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.pname h2{font-size:clamp(22px,6vw,30px)}
-.pname div{font-size:15px;opacity:.85}
-.big{flex:1;display:grid;place-items:center;align-content:center;text-align:center;padding:8px 20px;min-height:250px}
-.ring{position:relative;width:min(70vw,280px);aspect-ratio:1}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
-.ph{font-size:clamp(24px,7vw,32px);font-weight:600}
-.sec2{font-size:clamp(80px,26vw,120px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.rep{font-size:17px;font-weight:500;opacity:.9;min-height:26px;margin-top:10px}
-.nxt{text-align:center;padding:0 16px 10px}.nxt .nx1{font-size:14px;opacity:.8;margin-bottom:8px}.nxt .nx2{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border-radius:16px;font-size:15px;background:color-mix(in srgb,currentColor 12%,transparent)}.nxt .nx2 .ms{font-size:20px}
-.ctrl{display:grid;grid-template-columns:1fr 96px 1fr;gap:14px;align-items:center;padding:12px 24px calc(20px + env(safe-area-inset-bottom))}
-.ctrl .side{height:56px;border-radius:16px;background:color-mix(in srgb,currentColor 12%,transparent);display:flex;align-items:center;justify-content:center;gap:6px}
-.ctrl .main{width:96px;height:96px;border-radius:28px;padding:0;display:grid;place-items:center;background:currentColor}
-.ctrl .main .ms{font-size:44px;color:var(--bg)}
-</style>
-<div id="play" class="hide" role="dialog" aria-label="Temporizador">
-  <div class="ptop"><button class="icbtn" id="quit" aria-label="Salir"><span class="ms">close</span></button><span class="chip" id="pSide"></span><span class="chip" id="pSet"></span></div>
+<div id="play" class="hide" role="dialog" aria-modal="true" aria-label="Temporizador">
+  <div class="ptop"><button class="icbtn" id="quit" aria-label="Salir"></button><span id="pCount"></span><button class="icbtn" id="pInfo" aria-label="Cómo se hace"></button></div>
   <div class="pall"><i id="pAll"></i></div>
-  <div class="pname"><div><h2 id="pName"></h2><div id="pSub"></div></div><button class="icbtn" id="pInfo" aria-label="Cómo se hace"><span class="ms">info</span></button></div>
-  <div class="pimg hide" id="pImg"></div>
-  <div class="big">
-    <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg>
-      <div class="in"><div class="ph" id="pPh"></div><div class="sec2" id="pSec">0</div></div></div>
-    <div class="rep" id="pRep"></div>
+  <div class="pbody">
+    <div class="pimg" id="pImg"></div>
+    <div class="ptxt">
+      <h2 id="pName"></h2>
+      <p id="pTags"></p>
+      <div class="pph" id="pPh"></div>
+      <div class="psec" id="pSec">0</div>
+      <div class="pbar"><i id="pBar"></i></div>
+      <p class="prep" id="pRep"></p>
+    </div>
   </div>
-  <div class="nxt" id="pNext"></div>
-  <div class="ctrl"><button class="side" id="back"><span class="ms">skip_previous</span>Atrás</button><button class="main" id="pause" aria-label="Pausa"><span class="ms fill" id="pauseIc">pause</span></button><button class="side" id="skip">Saltar<span class="ms">skip_next</span></button></div>
+  <p class="pnext" id="pNext"></p>
+  <div class="ctrl"><button id="back"></button><button class="main" id="pause" aria-label="Pausa"></button><button id="skip"></button></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js?v=12"></script>
-<script src="art.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<div id="login" class="hide"></div>
+<script src="vendor/supabase.js?v=13"></script>
+<script src="data.js?v=13"></script>
+<script src="art.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
