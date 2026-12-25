@@ -23,7 +23,7 @@ svg.i{width:1.5rem;height:1.5rem;flex:none;display:block;fill:none;stroke:curren
 .icbtn:disabled{opacity:.3}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:calc(1rem + env(safe-area-inset-top)) 0 .75rem}
-.top h1{font-size:1.9rem}.top p{color:var(--mute)}
+.top h1{font-size:1.9rem}.tt{display:flex;align-items:center;gap:.3rem}.tt button{min-width:3rem;padding:.2rem .5rem;color:var(--p)}.top p{color:var(--mute)}
 .aviso{background:var(--rc);color:var(--orc);border-radius:.8rem;padding:.6rem .9rem;margin-bottom:.75rem;font-size:.95rem}
 
 /* hoy */

@@ -1,6 +1,6 @@
-/* Mi plan diario · v13 */
+/* Mi plan diario · v14 */
 (()=>{
-const APP_VERSION='v13';
+const APP_VERSION='v14';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('plan.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('plan.'+k,JSON.stringify(v))}catch(e){}}};
@@ -381,7 +381,7 @@ $('#nav').innerHTML=Object.entries(V).map(([k,v])=>`<button data-v="${k}">${ic(v
 function go(v){view=v;if(v!=='hoy')capa();$$('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));Object.keys(V).forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$('#title').textContent=V[v][0];render();scrollTo(0,0)}
 function render(){PLAN=buildPlan();$('#goBar').classList.add('hide');R[view]();hidrata()}
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-$('#setBtn').innerHTML=ic('gear');$('#setBtn').onclick=ajustes;$('#quit').innerHTML=ic('x');$('#pInfo').innerHTML=ic('info');$('#back').innerHTML=ic('prev')+'<span>Atrás</span>';$('#skip').innerHTML=ic('next')+'<span>Saltar</span>';
+$('#ver').textContent=APP_VERSION;$('#ver').onclick=cambios;$('#setBtn').innerHTML=ic('gear');$('#setBtn').onclick=ajustes;$('#quit').innerHTML=ic('x');$('#pInfo').innerHTML=ic('info');$('#back').innerHTML=ic('prev')+'<span>Atrás</span>';$('#skip').innerHTML=ic('next')+'<span>Saltar</span>';
 $('#date').textContent=cap(NOW.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}));
 go('hoy');initDB();mira();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

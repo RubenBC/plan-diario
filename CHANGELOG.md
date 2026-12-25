@@ -4,6 +4,11 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v14 — Ejercicios revisados con tus notas
+- **Curl de muñeca:** un brazo cada vez, subiendo con ayuda de la otra mano.
+- **Pelota:** con el codo doblado. A brazo estirado, tras 2 semanas en verde.
+- La versión vuelve a verse arriba. Tócala para ver los cambios.
+
 ## v13 — App rehecha de cero
 - **Hoy** es una lista con fotos y un botón grande para empezar. Cada ejercicio se marca solo al terminarlo.
 - Pantalla nueva **Ejercicios**: añadir, cambiar, ordenar y quitar. Lo quitado se puede recuperar.
