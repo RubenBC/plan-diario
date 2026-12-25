@@ -1,6 +1,6 @@
-/* Mi plan diario · v14 */
+/* Mi plan diario · v15 */
 (()=>{
-const APP_VERSION='v14';
+const APP_VERSION='v15';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('plan.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('plan.'+k,JSON.stringify(v))}catch(e){}}};
@@ -291,7 +291,12 @@ function enter(quiet){const s=segs[i],e=s.e;left=s.dur;lastSec=-1;$('#play').dat
   if(!quiet){if(s.kind==='work'){if(s.rep){beep(s.first?880:600,90);say(s.label.split(' ')[0])}else{beep(990,200);buzz(150);say(s.dur>600?'Adelante':s.label)}}
     else if(s.kind==='rest'){beep(520,250);buzz([80,60,80]);say(s.nuevo?'Descansa. Ahora viene: '+e.nombre:s.label)}
     else say(e.nombre+(s.lado?'. '+s.lado:''))}
-  draw()}
+  draw();encaja()}
+/* Si el texto no cabe a lo alto, lo reduce hasta que quepa. El tamaño se mantiene durante todo el ejercicio. */
+let kId='',kV=1;
+function encaja(re){const b=$('.pbody'),t=$('.ptxt');if(re||kId!==segs[i].e.id){kId=segs[i].e.id;kV=1}t.style.setProperty('--k',kV);
+  while(kV>.55&&(b.scrollHeight>b.clientHeight+1||t.getBoundingClientRect().height>b.clientHeight)){kV-=.05;t.style.setProperty('--k',kV)}}
+addEventListener('resize',()=>{if(timer)encaja(true)});
 function draw(){const s=segs[i],sec=Math.ceil(Math.max(0,left));$('#pSec').textContent=s.dur>=120?Math.floor(sec/60)+':'+pad(sec%60):sec;$('#pBar').style.width=100*Math.max(0,left)/s.dur+'%'}
 function tick(){const t=performance.now();const dt=(t-lastT)/1000;lastT=t;if(paused)return;left-=dt;
   while(left<=0){const sobra=left;if(!next(sobra<-2))return;left+=sobra}

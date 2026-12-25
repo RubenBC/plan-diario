@@ -1,6 +1,6 @@
 /* Primero la red; si no hay conexión, la última copia guardada. */
-const C='plan-v14';
-const BASE=['./','index.html','estilos.css?v=14','app.js?v=14','data.js?v=14','art.js?v=14','vendor/supabase.js?v=14','manifest.json','img/curl.webp','icon-192.png'];
+const C='plan-v15';
+const BASE=['./','index.html','estilos.css?v=15','app.js?v=15','data.js?v=15','art.js?v=15','vendor/supabase.js?v=15','manifest.json','img/curl.webp','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plan-v')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);

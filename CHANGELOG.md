@@ -4,6 +4,11 @@ Todas las versiones de la app, de más reciente a más antigua.
 
 ---
 
+## v15 — Temporizador en pantallas bajas
+- Ya no se corta el texto del temporizador en la tablet con la barra del navegador ni con el móvil tumbado.
+- Si el nombre es largo o usas letra grande, el texto se ajusta solo para caber.
+- Menú y botones más compactos en pantallas bajas.
+
 ## v14 — Ejercicios revisados con tus notas
 - **Curl de muñeca:** un brazo cada vez, subiendo con ayuda de la otra mano.
 - **Pelota:** con el codo doblado. A brazo estirado, tras 2 semanas en verde.
